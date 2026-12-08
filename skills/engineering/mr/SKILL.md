@@ -14,6 +14,7 @@ Two uses:
 
 - **Write only.** The user asks for the description: do steps 1 to 4, then show the title and description.
 - **Open.** The user runs `/mr` or asks to open the MR: do every step.
+- **Draft.** `implement` or `implement-spec` calls this skill at its end, because the user asked for a draft MR before the work started. Do every step. That answer is the approval in step 5, so do not wait for it. Open the MR as a draft.
 
 Skip preambles. Keep prose brief. Use the domain language of `GLOSSARY.md` when the repo has one.
 
@@ -68,6 +69,6 @@ If `command -v mmdc` prints a path, render each Mermaid block with it. Fix every
 
 Show the user the title and the description. Wait for approval or edits.
 
-Then push the branch (`git push -u origin HEAD`) and open the MR with only the title and the description: `glab mr create --title <title> --description <description> --yes`, or `gh pr create --title <title> --body <description>` on GitHub. The project's defaults set the rest: squash, branch removal, reviewers, assignee. For an existing MR, update its description (`glab mr update --description`, `gh pr edit --body`).
+Then push the branch (`git push -u origin HEAD`) and open the MR with only the title and the description: `glab mr create --title <title> --description <description> --yes`, or `gh pr create --title <title> --body <description>` on GitHub. For a draft, add `--draft` to either command. The project's defaults set the rest: squash, branch removal, reviewers, assignee. For an existing MR, update its description (`glab mr update --description`, `gh pr edit --body`).
 
 Report the URL.

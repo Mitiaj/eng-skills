@@ -18,9 +18,23 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 **Implementer subagents** should be run in the background where possible for maximum concurrency.
 
-This run commits on ticket branches. If the repo's commit policy asks before commits, ask the user once, for the whole run.
+This run commits on ticket branches. If the repo's commit policy asks before commits, ask the user once, for the whole run. In the same question, ask: "Open a draft MR at the end?" A yes also approves the push that the MR needs.
 
 ## Steps
+
+Copy this checklist into your task list tool if you have one, else into your response. Add one item per ticket. When you finish an item, check it off:
+
+```
+Implement-spec progress:
+- [ ] 0. Asked about commits and a draft MR
+- [ ] 1. Task graph read
+- [ ] 2. Exploration notes saved (optional)
+- [ ] 3. Integration branch created
+- [ ] 4-6. <ticket ref> merged to the integration branch (one item per ticket)
+- [ ] 7. Review rounds 1 and 2 done, fixes merged
+- [ ] 8. Integration branch reported, draft MR opened if the user said yes
+- [ ] 9. Worktrees cleaned up
+```
 
 1. Read the spec and tickets to understand the task graph.
 
@@ -39,6 +53,6 @@ This run commits on ticket branches. If the repo's commit policy asks before com
 
 7. Once all tickets are complete, run the two review rounds of `implement` (its steps 5 to 9, in [`../implement/SKILL.md`](../implement/SKILL.md)) on the integration branch. Fix all issues raised by each round in a single **implementer subagent**.
 
-8. Report the integration branch. Leave the push, the merge request and the final state of the tickets to the user.
+8. Report the integration branch. If the user asked for a draft MR, call the Skill tool with `mr` on the integration branch to open it, and report its URL. Otherwise leave the push and the merge request to the user. Leave the final state of the tickets to the user.
 
 9. Clean up all **implementer subagent** worktrees.
