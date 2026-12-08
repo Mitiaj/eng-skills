@@ -16,7 +16,7 @@ Two uses:
 - **Open.** The user runs `/mr` or asks to open the MR: do every step.
 - **Draft.** `implement` or `implement-spec` calls this skill at its end, because the user asked for a draft MR before the work started. Do every step. That answer is the approval in step 5, so do not wait for it. Open the MR as a draft.
 
-Skip preambles. Keep prose brief. Use the domain language of `GLOSSARY.md` when the repo has one.
+Before you write, load `writing-for-humans` with the Skill tool and follow it. Skip preambles. Keep prose brief. Use the domain language of `GLOSSARY.md` when the repo has one.
 
 ## 1. Gather
 

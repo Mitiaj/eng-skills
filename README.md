@@ -51,6 +51,7 @@ Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and wri
 | `show-me` | you | Explains the current topic visually: pseudocode, call trees, file trees, Mermaid flow, sequence and gantt charts, diffs, or a focused HTML page. `mr` uses its views. From humanlayer/skills. |
 | `retro` | you | Reviews a coding session and suggests improvements to the agent's environment: rules, reviewers, checks, navigation. |
 | `writing-for-agents` | you, agent | How to write skills, rules and `AGENTS.md` so agents follow them reliably. |
+| `writing-for-humans` | you, agent | How to write text people read: MR descriptions, reports, questions. Clarity first: grammar and length can give way, accuracy never. `mr`, `implement`, `implement-spec`, `retro` and setup use it for their output, and the comment-wording reviewer for code comments. |
 | `go-style` | agent, reviewers | Go style: Google's guide as the baseline, the repo's rules on top, plus naming, comments and claims. |
 | `code-review-checklists` | agent, reviewers | Defect checklists for C and Go diffs, and the tools that catch each class. The review panel runs it on Go and C changes. Vendored from alirezarezvani/claude-skills. |
 | `asd-ste100` | agent, reviewers | Simplified Technical English rewrites and a linter, for text an agent must not misread. Vendored, with its own MIT license. |

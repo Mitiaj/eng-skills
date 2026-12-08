@@ -53,6 +53,6 @@ Implement-spec progress:
 
 7. Once all tickets are complete, run the two review rounds of `implement` (its steps 5 to 9, in [`../implement/SKILL.md`](../implement/SKILL.md)) on the integration branch. Fix all issues raised by the code review in a single **implementer subagent**.
 
-8. Resolve each ticket the way the issue tracker closes work, and report the integration branch. If the user asked for a draft MR, call the Skill tool with `mr` on the integration branch to open it, and report its URL. Otherwise leave the push and the merge request to the user.
+8. Resolve each ticket the way the issue tracker closes work. Load `writing-for-humans` with the Skill tool, then report the integration branch. If the user asked for a draft MR, call the Skill tool with `mr` on the integration branch to open it, and report its URL. Otherwise leave the push and the merge request to the user.
 
 9. Clean up all **implementer subagent** worktrees.

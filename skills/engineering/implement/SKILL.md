@@ -33,5 +33,5 @@ Implement progress:
 7. **Fix round 1.** Fix every MUST FIX. If you think a MUST FIX is wrong, leave it and give it to the user with your reason. Fix every SHOULD FIX, or decline it with a one-line reason. Act on a NIT only if it is cheap. Keep the declined list. Run the lint and test commands. Done when both pass.
 8. **Review round 2.** Call `review-panel` again with the same fixed point. Fixes for one reviewer can break the area of another, so the whole panel runs again. Pass the declined list as "decided, do not raise again".
 9. **Fix round 2.** Same as step 7. Do not start a third round. Anything round 2 raised that you did not fix goes to the user.
-10. Report to the user: what each round fixed, the declined list, and any open findings. Commit as the repo's commit policy says (see `AGENTS.md`), in the style of the repo's history. If the user said yes in step 0, commit without asking again.
+10. Load `writing-for-humans` with the Skill tool. Then report to the user: what each round fixed, the declined list, and any open findings. Commit as the repo's commit policy says (see `AGENTS.md`), in the style of the repo's history. If the user said yes in step 0, commit without asking again.
 11. If the user said yes in step 0, call the Skill tool with `mr` to open a draft MR. Report its URL.

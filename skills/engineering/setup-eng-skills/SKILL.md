@@ -91,4 +91,4 @@ On a later run, rewrite `eng-skills.md` whole, because this skill owns it. Chang
 
 ## 6. Report
 
-List each fact with its source: the file that states it, or `eng-skills.md`. Name the tracker. List the files you wrote.
+Load `writing-for-humans` with the Skill tool. Then report. List each fact with its source: the file that states it, or `eng-skills.md`. Name the tracker. List the files you wrote.

@@ -30,6 +30,7 @@
     "./skills/engineering/show-me",
     "./skills/engineering/retro",
     "./skills/productivity/writing-for-agents",
+    "./skills/productivity/writing-for-humans",
     "./skills/reference/go-style",
     "./skills/reference/code-review-checklists",
     "./skills/reference/asd-ste100"
