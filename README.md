@@ -44,7 +44,7 @@ npx skills@latest add mitiaj/eng-skills -g
 `-g` installs for your user, so the skills work in every repo. The CLI asks which agents to link the skills to, for example Claude Code, Codex or Cursor.
 
 - See the skills before you install: `npx skills@latest add mitiaj/eng-skills --list`
-- Install only some: `npx skills@latest add mitiaj/eng-skills -g --skill tdd --skill review-panel`. This adds no dependencies. [`bin/deps.json`](bin/deps.json) lists what each skill needs.
+- Install only some: `npx skills@latest add mitiaj/eng-skills -g --skill tdd --skill review-panel`. This adds no dependencies. [`installer/deps.json`](installer/deps.json) lists what each skill needs.
 - Update: `npx skills@latest update -g`
 - Remove one: `npx skills@latest remove tdd -g`
 

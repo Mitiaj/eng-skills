@@ -26,7 +26,7 @@ function orExit(value) {
   return value;
 }
 
-const deps = JSON.parse(readFileSync(join(root, 'bin', 'deps.json'), 'utf8'));
+const deps = JSON.parse(readFileSync(join(root, 'installer', 'deps.json'), 'utf8'));
 const groups = readSkills(root);
 const allSkills = Object.values(groups).flat().map((s) => s.name);
 

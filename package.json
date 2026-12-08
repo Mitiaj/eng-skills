@@ -5,10 +5,10 @@
   "private": true,
   "type": "module",
   "bin": {
-    "eng-skills": "bin/install.mjs"
+    "eng-skills": "installer/install.mjs"
   },
   "files": [
-    "bin",
+    "installer",
     "skills"
   ],
   "engines": {
