@@ -2,9 +2,13 @@
 name: retro
 description: "Conduct a retrospective on a coding session."
 disable-model-invocation: true
+metadata:
+  origin: adapted
+  source: "mattpocock/skills retro"
+  source-url: "https://github.com/mattpocock/skills"
+  license: "MIT, Copyright (c) 2026 Matt Pocock"
+  changes: "Points findings at review-panel reviewers and the repo rules folder, and presents them with writing-for-humans."
 ---
-
-<!-- Adapted from mattpocock/skills retro (MIT, (c) 2026 Matt Pocock). See THIRD_PARTY_NOTICES.md. -->
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
 

@@ -40,7 +40,9 @@ Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and wri
 | `grilling` | you, agent | Interviews you relentlessly about a plan or design, one question at a time, each with a recommended answer. |
 | `grill-me` | you | Starts `grilling`. |
 | `grill-with-docs` | you | `grilling` plus `domain-modeling`: updates the glossary and ADRs as decisions settle. |
+| `what` | you | "That didn't land": the agent explains its last message again, with the missing context, in plain words. From Matt's `wait-what`. |
 | `domain-modeling` | you, agent | Builds and sharpens the domain model: `GLOSSARY.md` and ADRs. |
+| `codebase-design` | you, agent | Vocabulary and principles for deep modules: small interfaces, clean seams, testing through the interface. Its `GO.md` maps them to Go idioms. |
 | `to-spec` | you | Turns the conversation into a spec and publishes it to the issue tracker: a Jira story or a `.scratch/` spec. |
 | `to-tickets` | you, `implement-spec` | Breaks a spec into tracer-bullet tickets (Jira sub-tasks or `.scratch/` files) with their blocking edges, ready for `implement-spec`. |
 | `implement` | you, agent | Builds one ticket, spec or described change test-first, then reviews it in two rounds. |
@@ -51,10 +53,38 @@ Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and wri
 | `show-me` | you | Explains the current topic visually: pseudocode, call trees, file trees, Mermaid flow, sequence and gantt charts, diffs, or a focused HTML page. `mr` uses its views. From humanlayer/skills. |
 | `retro` | you | Reviews a coding session and suggests improvements to the agent's environment: rules, reviewers, checks, navigation. |
 | `writing-for-agents` | you, agent | How to write skills, rules and `AGENTS.md` so agents follow them reliably. |
-| `writing-for-humans` | you, agent | How to write text people read: MR descriptions, reports, questions. Clarity first: grammar and length can give way, accuracy never. `mr`, `implement`, `implement-spec`, `retro` and setup use it for their output, and the comment-wording reviewer for code comments. |
+| `writing-for-humans` | you, agent | How to write text people read: MR descriptions, reports, questions. Clarity first: grammar and length can give way, accuracy never. `what`, `mr`, `implement`, `implement-spec`, `retro` and setup use it for their output, and the comment-wording reviewer for code comments. |
 | `go-style` | agent, reviewers | Go style: Google's guide as the baseline, the repo's rules on top, plus naming, comments and claims. |
 | `code-review-checklists` | agent, reviewers | Defect checklists for C and Go diffs, and the tools that catch each class. The review panel runs it on Go and C changes. Vendored from alirezarezvani/claude-skills. |
 | `asd-ste100` | agent, reviewers | Simplified Technical English rewrites and a linter, for text an agent must not misread. Vendored, with its own MIT license. |
+
+## Where the skills come from
+
+**Own** means written for this pack. **Unchanged** means copied as is. **Modified** means copied, then changed as the last column says. Each skill also records this in the `metadata` of its `SKILL.md` frontmatter.
+
+| Skill | Origin | Source | What changed |
+|---|---|---|---|
+| `setup-eng-skills` | Own | Modelled on Matt's `setup-matt-pocock-skills`. Its `issue-tracker-local.md` adapts Matt's. | New: picks Jira or `.scratch/`, checks TWG for Jira, fills only the gaps in the repo's rules, offers a glossary. |
+| `grilling` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `grilling` | One question per message instead of a round. |
+| `grill-me` | Unchanged | [mattpocock/skills](https://github.com/mattpocock/skills) `grill-me` | None. |
+| `grill-with-docs` | Unchanged | [mattpocock/skills](https://github.com/mattpocock/skills) `grill-with-docs` | None. |
+| `what` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `wait-what` | Renamed. Uses `writing-for-humans` instead of ASD-STE100. |
+| `domain-modeling` | Unchanged | [mattpocock/skills](https://github.com/mattpocock/skills) `domain-modeling` | None. |
+| `codebase-design` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `codebase-design` | Added `GO.md`: the terms, examples and test stand-ins in Go. Matt's files are unchanged. |
+| `to-spec` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `to-spec` | Our issue tracker doc and setup, no triage label, `show-me` views for seams and decisions. |
+| `to-tickets` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `to-tickets` | The same, plus a `show-me` sketch of the blocking graph. Model-invocable, so `implement-spec` can call it. |
+| `implement` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `implement` | Issue tracker doc, `tdd`, two `review-panel` rounds, draft MR offer, progress checklist, report with `writing-for-humans`. |
+| `implement-spec` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `implement-spec` | Up-front question about commits and a draft MR, progress checklist, `to-tickets` when the spec has no tickets, the review rounds of `implement`, draft MR through `mr`, report with `writing-for-humans`. |
+| `tdd` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `tdd` | One failing table entry per cycle, the repo's test rule and run-one-test command, Go defaults in `references/go.md`. |
+| `review-panel` | Own | Reviewers `spec` and `standards` adapt [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`. Reviewer `pr-review-expert` adapts [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills). | New: parallel reviewers chosen by the repo and the diff, plus the repo's own reviewers. |
+| `mr` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `pr` | Problem, solution, flow, timeline, evidence and merge danger layout. Conventional Commit title, Mermaid charts checked with `mmdc`, opens with `glab` or `gh`, draft mode, `writing-for-humans`. |
+| `show-me` | Modified | [humanlayer/skills](https://github.com/humanlayer/skills) `show-me` (Dex Horthy) | Added the gantt view. |
+| `retro` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `retro` | Findings point at `review-panel` reviewers and the repo's rules folder. Presents with `writing-for-humans`. |
+| `writing-for-agents` | Unchanged | [mattpocock/skills](https://github.com/mattpocock/skills) `writing-for-agents` | None. |
+| `writing-for-humans` | Own | None. | New. |
+| `go-style` | Own | None. | New. |
+| `code-review-checklists` | Own | Its `references/` come from [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills). | One path fix in `references/go.md` and `references/c.md`. |
+| `asd-ste100` | Unchanged | `asd-ste100` by Dustin Yuchen Teng (MIT) | None. Keeps its own `LICENSE`. |
 
 ## License
 

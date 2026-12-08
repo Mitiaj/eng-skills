@@ -2,9 +2,13 @@
 name: to-spec
 description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
+metadata:
+  origin: adapted
+  source: "mattpocock/skills to-spec"
+  source-url: "https://github.com/mattpocock/skills"
+  license: "MIT, Copyright (c) 2026 Matt Pocock"
+  changes: "Uses the eng-skills issue tracker doc and setup, has no triage label, and shows seams and decisions with show-me views."
 ---
-
-<!-- Adapted from mattpocock/skills to-spec (MIT, (c) 2026 Matt Pocock). See THIRD_PARTY_NOTICES.md. -->
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 

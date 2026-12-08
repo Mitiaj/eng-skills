@@ -1,9 +1,13 @@
 ---
 name: grilling
 description: Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.
+metadata:
+  origin: adapted
+  source: "mattpocock/skills grilling"
+  source-url: "https://github.com/mattpocock/skills"
+  license: "MIT, Copyright (c) 2026 Matt Pocock"
+  changes: "Asks one question per message instead of a round."
 ---
-
-<!-- From mattpocock/skills grilling (MIT, (c) 2026 Matt Pocock). Changed: one question per message instead of a round. See THIRD_PARTY_NOTICES.md. -->
 
 Interview the user relentlessly until you reach a shared understanding. Map this as a **design tree**: every decision branches into the decisions that hang off it.
 

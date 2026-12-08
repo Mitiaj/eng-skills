@@ -2,9 +2,13 @@
 name: implement-spec
 description: "Implement the result of /to-spec and /to-tickets in code."
 disable-model-invocation: true
+metadata:
+  origin: adapted
+  source: "mattpocock/skills implement-spec"
+  source-url: "https://github.com/mattpocock/skills"
+  license: "MIT, Copyright (c) 2026 Matt Pocock"
+  changes: "Asks about commits and a draft MR up front, tracks a progress checklist, calls to-tickets when the spec has no tickets, runs the two review rounds of implement, opens the draft MR with mr, and reports with writing-for-humans."
 ---
-
-<!-- Adapted from mattpocock/skills implement-spec (MIT, (c) 2026 Matt Pocock). See THIRD_PARTY_NOTICES.md. -->
 
 You have been provided a spec. This spec should have tickets associated with it, describing how to implement the spec.
 

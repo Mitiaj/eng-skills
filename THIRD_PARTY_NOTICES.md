@@ -1,12 +1,14 @@
 # Third-party notices
 
-Parts of eng-skills adapt MIT-licensed work. Each adapted file names its source in a comment at the top.
+Parts of eng-skills copy or adapt MIT-licensed work. Each skill records its source in the `metadata` of its `SKILL.md` frontmatter. The README lists every skill's origin and changes.
 
 ## mattpocock/skills
 
 Source: https://github.com/mattpocock/skills
 
-Adapted in: `skills/engineering/retro`, `skills/engineering/to-spec`, `skills/engineering/to-tickets`, `skills/productivity/grilling`, `skills/productivity/grill-me`, `skills/productivity/grill-with-docs`, `skills/productivity/writing-for-agents`, `skills/engineering/domain-modeling` (copied unchanged), `skills/engineering/mr`, `skills/engineering/implement`, `skills/engineering/implement-spec`, `skills/engineering/tdd`, `skills/engineering/review-panel/reviewers/spec.md`, `skills/engineering/review-panel/reviewers/standards.md`
+Copied unchanged: `skills/productivity/grill-me`, `skills/productivity/grill-with-docs`, `skills/productivity/writing-for-agents`, `skills/engineering/domain-modeling`.
+
+Adapted: `skills/productivity/grilling`, `skills/productivity/what` (from `wait-what`), `skills/engineering/codebase-design` (plus our `GO.md`), `skills/engineering/to-spec`, `skills/engineering/to-tickets`, `skills/engineering/implement`, `skills/engineering/implement-spec`, `skills/engineering/tdd`, `skills/engineering/retro`, `skills/engineering/mr` (from `pr`), `skills/engineering/review-panel/reviewers/spec.md` and `standards.md` (from `code-review`), `skills/engineering/setup-eng-skills/issue-tracker-local.md`.
 
 ```
 MIT License

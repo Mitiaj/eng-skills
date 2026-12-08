@@ -2,9 +2,13 @@
 name: show-me
 description: Help the user understand the current topic visually with concise diagrams, code-shape sketches, and focused HTML artifacts.
 disable-model-invocation: true
+metadata:
+  origin: adapted
+  source: "humanlayer/skills show-me (Dex Horthy)"
+  source-url: "https://github.com/humanlayer/skills"
+  license: "MIT, Copyright (c) 2026 HumanLayer"
+  changes: "Added the gantt view."
 ---
-
-<!-- From humanlayer/skills show-me (MIT, (c) 2026 HumanLayer). Added: the gantt view. See THIRD_PARTY_NOTICES.md. -->
 
 Help the user understand the current topic of conversation visually. Skip the preamble and keep prose brief. Pick the smallest view that makes the key point clear.
 

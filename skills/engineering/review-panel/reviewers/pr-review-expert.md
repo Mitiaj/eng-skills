@@ -1,7 +1,5 @@
 # Reviewer: PR review expert (blast radius, breaking changes, security, tests)
 
-<!-- Adapted from alirezarezvani/claude-skills pr-review-expert (MIT, (c) 2025 Alireza Rezvani). See THIRD_PARTY_NOTICES.md. -->
-
 Find what this change can break outside the lines it touches. Style and spec conformance belong to other reviewers.
 
 If the repo gives a supplement for this reviewer, its tiers, components and checks win over the defaults below.

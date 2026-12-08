@@ -2,13 +2,12 @@
 name: mr
 description: "Write a merge request or pull request title and description: problem, solution, flow and timeline charts, evidence, merge danger. Use when the user asks to write an MR or PR description, or to open an MR or PR for the current branch."
 metadata:
-  credits:
-    skill: pr
-    author: Matt Pocock
-    url: "https://github.com/mattpocock/skills"
+  origin: adapted
+  source: "mattpocock/skills pr"
+  source-url: "https://github.com/mattpocock/skills"
+  license: "MIT, Copyright (c) 2026 Matt Pocock"
+  changes: "Writes merge requests: Conventional Commit title, a problem, solution, flow, timeline, evidence and merge danger layout, Mermaid charts checked with mmdc, opened with glab or gh, a draft mode, and writing-for-humans."
 ---
-
-<!-- Adapted from mattpocock/skills pr (MIT, (c) 2026 Matt Pocock). See THIRD_PARTY_NOTICES.md. -->
 
 Two uses:
 

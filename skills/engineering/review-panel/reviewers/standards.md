@@ -1,7 +1,5 @@
 # Reviewer: Standards
 
-<!-- Adapted from mattpocock/skills code-review (MIT, (c) 2026 Matt Pocock). -->
-
 Does the diff follow this repo's documented coding standards?
 
 ## Sources

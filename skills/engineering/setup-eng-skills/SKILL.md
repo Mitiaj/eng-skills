@@ -2,6 +2,11 @@
 name: setup-eng-skills
 description: "Configure this repo for the eng-skills workflow: pick the issue tracker (Jira or local .scratch markdown), and fill the gaps in the agent rules. Run once per repo, and again to update."
 disable-model-invocation: true
+metadata:
+  origin: own
+  source: "modelled on mattpocock/skills setup-matt-pocock-skills; issue-tracker-local.md adapted from its issue-tracker-local.md"
+  source-url: "https://github.com/mattpocock/skills"
+  license: "MIT, Copyright (c) 2026 Matt Pocock"
 ---
 
 # Setup eng-skills

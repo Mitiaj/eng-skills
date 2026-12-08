@@ -1,6 +1,11 @@
 ---
 name: review-panel
 description: "Reviews the changes since a fixed point with a panel of independent reviewers. Each file in reviewers/ runs as one parallel subagent. Use when reviewing a branch, a PR or work-in-progress changes, and after an implementation."
+metadata:
+  origin: own
+  source: "reviewers/spec.md and reviewers/standards.md from mattpocock/skills code-review; reviewers/pr-review-expert.md from alirezarezvani/claude-skills pr-review-expert"
+  source-url: "https://github.com/mattpocock/skills, https://github.com/alirezarezvani/claude-skills"
+  license: "MIT, Copyright (c) 2026 Matt Pocock; MIT, Copyright (c) 2025 Alireza Rezvani"
 ---
 
 Every file in [`reviewers/`](reviewers/) is one reviewer, and the repo can add its own in `docs/agents/reviewers/`. Each runs as its own subagent so no reviewer anchors on another's findings.

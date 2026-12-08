@@ -1,7 +1,5 @@
 # Reviewer: Spec
 
-<!-- Adapted from mattpocock/skills code-review (MIT, (c) 2026 Matt Pocock). -->
-
 Does the diff implement what the spec asked for, and does a test prove each acceptance criterion?
 
 If your prompt says "no spec available", report exactly that and stop.

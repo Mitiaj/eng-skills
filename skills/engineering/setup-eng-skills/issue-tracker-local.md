@@ -1,5 +1,3 @@
-<!-- Adapted from mattpocock/skills setup-matt-pocock-skills/issue-tracker-local.md (MIT, (c) 2026 Matt Pocock). -->
-
 # Issue tracker: Local Markdown
 
 Specs and tickets for this repo live as markdown files in `.scratch/`.
