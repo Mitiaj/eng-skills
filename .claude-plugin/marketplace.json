@@ -1,0 +1,13 @@
+{
+  "name": "eng-skills",
+  "owner": { "name": "Michal Voitiulevic" },
+  "description": "Engineering workflow skills as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "eng-skills",
+      "source": "./",
+      "description": "Repo setup, test-first implementation, and a review panel that adapts to the repo.",
+      "category": "engineering"
+    }
+  ]
+}

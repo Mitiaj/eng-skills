@@ -1,0 +1,37 @@
+{
+  "name": "eng-skills",
+  "version": "0.1.0",
+  "description": "Engineering workflow skills: repo setup, test-first implementation, and a review panel that adapts to the repo.",
+  "author": {
+    "name": "Michal Voitiulevic"
+  },
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "skills",
+    "tdd",
+    "code-review",
+    "go",
+    "jira"
+  ],
+  "skills": [
+    "./skills/engineering/setup-eng-skills",
+    "./skills/productivity/grilling",
+    "./skills/productivity/grill-me",
+    "./skills/productivity/grill-with-docs",
+    "./skills/engineering/domain-modeling",
+    "./skills/engineering/to-spec",
+    "./skills/engineering/to-tickets",
+    "./skills/engineering/implement",
+    "./skills/engineering/implement-spec",
+    "./skills/engineering/tdd",
+    "./skills/engineering/review-panel",
+    "./skills/engineering/mr",
+    "./skills/engineering/show-me",
+    "./skills/engineering/retro",
+    "./skills/productivity/writing-for-agents",
+    "./skills/reference/go-style",
+    "./skills/reference/code-review-checklists",
+    "./skills/reference/asd-ste100"
+  ]
+}
