@@ -53,12 +53,3 @@ it under the detector rather than arguing from the diff.
 These cover C and Go only. For another language, fall back to
 `references/universal.md` plus normal review — do not stretch a C rule onto a
 language whose memory model differs.
-
-## Attribution
-
-`references/c.md`, `references/go.md` and `references/universal.md` are taken
-from the `code-reviewer` skill in
-[alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills)
-(MIT, Copyright (c) 2025 Alireza Rezvani), upstream commit `19392f7`, retrieved
-2026-09-04. Unmodified except for this packaging. The MIT license text is in
-`references/LICENSE`.

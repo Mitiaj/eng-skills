@@ -60,7 +60,7 @@ Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and wri
 
 ## Where the skills come from
 
-**Own** means written for this pack. **Unchanged** means copied as is. **Modified** means copied, then changed as the last column says. Each skill that comes from other work has a `NOTICE.md` in its folder, with the source, the changes and the license. Agents do not load it.
+**Own** means written for this pack. **Unchanged** means copied as is. **Modified** means copied, then changed as the last column says. The licenses are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 | Skill | Origin | Source | What changed |
 |---|---|---|---|
