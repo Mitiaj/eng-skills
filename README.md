@@ -28,6 +28,23 @@ npx skills@latest add <owner>/eng-skills -g
 
 Plugin skills carry the plugin prefix, for example `/eng-skills:setup-eng-skills`.
 
+The plugin also installs one hook: it blocks commits, notes, and MR or PR text that carry a `Co-Authored-By:` trailer or a "Generated with Claude Code" line. `npx skills` installs skills only, so add the hook yourself, in `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "~/.claude/skills/no-commit-attribution/scripts/block-attribution.sh" }
+        ]
+      }
+    ]
+  }
+}
+```
+
 ## Per-repo setup
 
 Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and writes `docs/agents/issue-tracker.md`. For Jira, it checks TWG and asks for the board. It finds the facts the workflow needs (commands, commit policy, test conventions, mock boundaries) in `AGENTS.md`, `CLAUDE.md` and `.claude/rules/`. It writes only what the repo does not already say, into one rule file, `eng-skills.md`. If the repo has no `GLOSSARY.md`, it offers to draft one for the review panel's glossary reviewer. It shows you every draft first and never commits.
@@ -50,10 +67,13 @@ Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and wri
 | `tdd` | you, `implement` | The red → green loop, one vertical slice per cycle, following the repo's test rule. |
 | `review-panel` | you, `implement` | Reviews the changes since a fixed point with parallel reviewers. Runs only the reviewers that fit the repo and the diff, plus the repo's own. |
 | `mr` | you, agent | Writes the MR or PR title (Conventional Commit) and description (problem, solution, flow and timeline charts, evidence, merge danger), then opens it after your approval. |
+| `address-mr-comments` | you, agent | Checks each unresolved MR or PR thread, fixes the valid ones, reviews only the fixes with `review-panel`, commits and pushes, then replies on and resolves every thread. Asks you once to approve its verdicts. |
+| `address-mr-comments-blindly` | you | The same, with no questions: it decides every thread itself, pushes, and resolves all threads. |
+| `no-commit-attribution` | agent, hook | Keeps Co-Authored-By trailers and Claude Code attribution out of commits, notes, and MR or PR text. The plugin also installs a hook that blocks them. |
 | `show-me` | you | Explains the current topic visually: pseudocode, call trees, file trees, Mermaid flow, sequence and gantt charts, diffs, or a focused HTML page. `mr` uses its views. From humanlayer/skills. |
 | `retro` | you | Reviews a coding session and suggests improvements to the agent's environment: rules, reviewers, checks, navigation. |
 | `writing-for-agents` | you, agent | How to write skills, rules and `AGENTS.md` so agents follow them reliably. |
-| `writing-for-humans` | you, agent | How to write text people read: MR descriptions, reports, questions. Clarity first: grammar and length can give way, accuracy never. `what`, `mr`, `implement`, `implement-spec`, `retro` and setup use it for their output, and the comment-wording reviewer for code comments. |
+| `writing-for-humans` | you, agent | How to write text people read: MR descriptions, reports, questions. Clarity first: grammar and length can give way, accuracy never. `what`, `mr`, `address-mr-comments`, `implement`, `implement-spec`, `retro` and setup use it for their output, and the comment-wording reviewer for code comments. |
 | `go-style` | agent, reviewers | Go style: Google's guide as the baseline, the repo's rules on top, plus naming, comments and claims. |
 | `code-review-checklists` | agent, reviewers | Defect checklists for C and Go diffs, and the tools that catch each class. The review panel runs it on Go and C changes. Vendored from alirezarezvani/claude-skills. |
 | `asd-ste100` | agent, reviewers | Simplified Technical English rewrites and a linter, for text an agent must not misread. Vendored, with its own MIT license. |
@@ -78,6 +98,9 @@ Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and wri
 | `tdd` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `tdd` | One failing table entry per cycle, the repo's test rule and run-one-test command, Go defaults in `references/go.md`. |
 | `review-panel` | Own | Reviewers `spec` and `standards` adapt [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`. Reviewer `pr-review-expert` adapts [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills). | New: parallel reviewers chosen by the repo and the diff, plus the repo's own reviewers. |
 | `mr` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `pr` | Problem, solution, flow, timeline, evidence and merge danger layout. Conventional Commit title, Mermaid charts checked with `mmdc`, opens with `glab` or `gh`, draft mode, `writing-for-humans`. |
+| `address-mr-comments` | Own | None. | New. |
+| `address-mr-comments-blindly` | Own | None. | New. |
+| `no-commit-attribution` | Own | None. | New. The hook also covers `glab mr`. |
 | `show-me` | Modified | [humanlayer/skills](https://github.com/humanlayer/skills) `show-me` (Dex Horthy) | Added the gantt view. |
 | `retro` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `retro` | Findings point at `review-panel` reviewers and the repo's rules folder. Presents with `writing-for-humans`. |
 | `writing-for-agents` | Unchanged | [mattpocock/skills](https://github.com/mattpocock/skills) `writing-for-agents` | None. |
