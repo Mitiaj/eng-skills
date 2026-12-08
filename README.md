@@ -9,45 +9,54 @@ Engineering workflow skills for coding agents: per-repo setup, test-first implem
 
 ## Install
 
-Pick one per agent. Both give you every skill.
+Install the pack one way only. With two copies of a skill, the agent cannot tell which one to load.
 
-**Any agent, through [skills.sh](https://skills.sh):**
-
-```sh
-npx skills@latest add <owner>/eng-skills -g
-```
-
-`-g` installs for your user, so the skills work in every repo. Update with `npx skills@latest update`.
-
-**Claude Code plugin:**
+### Claude Code: the plugin
 
 ```
-/plugin marketplace add <owner>/eng-skills
+/plugin marketplace add mitiaj/eng-skills
 /plugin install eng-skills@eng-skills
 ```
 
-Plugin skills carry the plugin prefix, for example `/eng-skills:setup-eng-skills`.
+This gives you every skill. Plugin skills carry the plugin prefix, for example `/eng-skills:setup-eng-skills`.
 
-The plugin also installs one hook: it blocks commits, notes, and MR or PR text that carry a `Co-Authored-By:` trailer or a "Generated with Claude Code" line. `npx skills` installs skills only, so add the hook yourself, in `~/.claude/settings.json`:
+Update with `/plugin marketplace update eng-skills`. Remove with `/plugin uninstall eng-skills@eng-skills`.
+
+### Any agent: `npx skills`
+
+```sh
+npx skills@latest add mitiaj/eng-skills -g
+```
+
+`-g` installs for your user, so the skills work in every repo. The CLI asks which agents to link the skills to, for example Claude Code, Codex or Cursor.
+
+- See the skills before you install: `npx skills@latest add mitiaj/eng-skills --list`
+- Install only some: `npx skills@latest add mitiaj/eng-skills -g --skill tdd --skill review-panel`
+- Update: `npx skills@latest update -g`
+- Remove one: `npx skills@latest remove tdd -g`
+
+### Then, in each repo
+
+Run `/setup-eng-skills`. The next section says what it does.
+
+### Optional: the attribution hook
+
+The hook blocks commits, git notes, and MR or PR text that carry a `Co-Authored-By:` trailer or a "Generated with Claude Code" line. Neither install method turns it on. `/setup-eng-skills` offers to install it for your user, after it shows you the change to `~/.claude/settings.json`.
+
+To install it by hand, copy `skills/engineering/no-commit-attribution/scripts/block-attribution.sh` from this repo to `~/.claude/hooks/`, make it executable, and add this entry to the `PreToolUse` list in `~/.claude/settings.json`:
 
 ```json
 {
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          { "type": "command", "command": "~/.claude/skills/no-commit-attribution/scripts/block-attribution.sh" }
-        ]
-      }
-    ]
-  }
+  "matcher": "Bash",
+  "hooks": [
+    { "type": "command", "command": "\"$HOME/.claude/hooks/block-attribution.sh\"" }
+  ]
 }
 ```
 
 ## Per-repo setup
 
-Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and writes `docs/agents/issue-tracker.md`. For Jira, it checks TWG and asks for the board. It finds the facts the workflow needs (commands, commit policy, test conventions, mock boundaries) in `AGENTS.md`, `CLAUDE.md` and `.claude/rules/`. It writes only what the repo does not already say, into one rule file, `eng-skills.md`. If the repo has no `GLOSSARY.md`, it offers to draft one for the review panel's glossary reviewer. It shows you every draft first and never commits.
+Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and writes `docs/agents/issue-tracker.md`. For Jira, it checks TWG and asks for the board. It finds the facts the workflow needs (commands, commit policy, test conventions, mock boundaries) in `AGENTS.md`, `CLAUDE.md` and `.claude/rules/`. It writes only what the repo does not already say, into one rule file, `eng-skills.md`. If the repo has no `GLOSSARY.md`, it offers to draft one for the review panel's glossary reviewer. It also offers the optional attribution hook, if you have no such hook yet. It shows you every draft first and never commits.
 
 ## Skills
 
@@ -69,7 +78,7 @@ Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and wri
 | `mr` | you, agent | Writes the MR or PR title (Conventional Commit) and description (problem, solution, flow and timeline charts, evidence, merge danger), then opens it after your approval. |
 | `address-mr-comments` | you, agent | Checks each unresolved MR or PR thread, fixes the valid ones, reviews only the fixes with `review-panel`, commits and pushes, then replies on and resolves every thread. Asks you once to approve its verdicts. |
 | `address-mr-comments-blindly` | you | The same, with no questions: it decides every thread itself, pushes, and resolves all threads. |
-| `no-commit-attribution` | agent, hook | Keeps Co-Authored-By trailers and Claude Code attribution out of commits, notes, and MR or PR text. The plugin also installs a hook that blocks them. |
+| `no-commit-attribution` | agent, hook | Keeps Co-Authored-By trailers and Claude Code attribution out of commits, notes, and MR or PR text. `/setup-eng-skills` offers its optional hook, which blocks them. |
 | `show-me` | you | Explains the current topic visually: pseudocode, call trees, file trees, Mermaid flow, sequence and gantt charts, diffs, or a focused HTML page. `mr` uses its views. From humanlayer/skills. |
 | `retro` | you | Reviews a coding session and suggests improvements to the agent's environment: rules, reviewers, checks, navigation. |
 | `writing-for-agents` | you, agent | How to write skills, rules and `AGENTS.md` so agents follow them reliably. |

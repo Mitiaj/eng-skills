@@ -43,6 +43,7 @@ Read what exists. Assume nothing.
 - Rules. Find the folder Claude Code loads: `.claude/rules/`. If it is a symlink, note its target (for example `.agents/rules/`). For each rule, read its `paths:` and its first lines. If rules exist in `.agents/rules/` and no `.claude/rules` link points there, Claude Code does not load them. Note it.
 - `Makefile`, `Taskfile.yml`, `justfile`, `package.json` scripts, and the manifests (`go.mod`, `package.json`, `pyproject.toml`, `Cargo.toml`).
 - Whether `setup-matt-pocock-skills` is in your available skills.
+- The `PreToolUse` hooks in `~/.claude/settings.json`. Note any hook that already blocks attribution lines in commits, for example `block-attribution.sh`.
 - An `eng-skills.md` rule from an earlier run.
 - `GLOSSARY.md` or `GLOSSARY-MAP.md` at the root, and `docs/adr/`.
 
@@ -75,6 +76,8 @@ One section at a time. Lead each with your recommended answer, so the user can a
 
 **D. Glossary.** Skip this section if the repo has `GLOSSARY.md` or `GLOSSARY-MAP.md`. Otherwise, offer to start a `GLOSSARY.md`. It gives the review panel's glossary reviewer the domain language to check. Draft 5 to 15 terms that are specific to this project, in the format of [`../domain-modeling/GLOSSARY-FORMAT.md`](../domain-modeling/GLOSSARY-FORMAT.md). Take them from `AGENTS.md`, `docs/`, the ADRs and the core type names. Show the terms one at a time. Keep each term the user approves. If the user declines, or approves no term, write no glossary.
 
+**E. Attribution hook (optional).** Skip this section if a hook from the exploration already blocks attribution lines. Otherwise, offer the hook from `no-commit-attribution`. It blocks commits, git notes, and MR or PR text that carry a co-author trailer or an AI credit line. It works for the user in every repo, not only in this one. Recommend it only if the user wants that rule.
+
 ## 5. Draft, approve, write
 
 Show the user a draft of every change:
@@ -84,6 +87,7 @@ Show the user a draft of every change:
 - A pointer, only if neither `AGENTS.md` nor `CLAUDE.md` already tells agents to read the rules folder and `docs/agents/issue-tracker.md`. Add it as `### Engineering skills` inside `## Agent skills`: "Repo facts for the eng-skills workflow are in `<rules folder>/eng-skills.md`, and the issue tracker in `docs/agents/issue-tracker.md`. If your harness does not load rules, read both before you start." Edit `CLAUDE.md` if it exists and holds more than an `@AGENTS.md` import, else `AGENTS.md`. If neither file exists, ask which one to create.
 - The rules link from section B, if the user accepted it.
 - `GLOSSARY.md` from section D, with the approved terms only.
+- The hook from section E, if the user accepted it. Copy [`../no-commit-attribution/scripts/block-attribution.sh`](../no-commit-attribution/scripts/block-attribution.sh) to `~/.claude/hooks/block-attribution.sh` and make it executable. Add one entry to the `PreToolUse` list in `~/.claude/settings.json`: matcher `Bash`, command `"$HOME/.claude/hooks/block-attribution.sh"`. Keep every other setting. Show the diff of `settings.json` before you write it.
 
 Let the user edit the drafts. Then write. Leave the commit to the user.
 

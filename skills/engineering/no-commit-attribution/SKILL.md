@@ -17,4 +17,4 @@ The message ends at its last line of prose. Follow the repo's commit style for e
 
 ## Hook
 
-[`scripts/block-attribution.sh`](scripts/block-attribution.sh) is a `PreToolUse` hook on Bash. It blocks `git commit`, `git notes`, `gh pr create|edit|comment` and `glab mr create|update|note` commands that carry these lines. The Claude Code plugin turns it on. If it blocks a command, remove the line. Do not reword the line to get past the hook.
+[`scripts/block-attribution.sh`](scripts/block-attribution.sh) is a `PreToolUse` hook on Bash. It blocks `git commit`, `git notes`, `gh pr create|edit|comment` and `glab mr create|update|note` commands that carry these lines. `/setup-eng-skills` offers to install it. If it blocks a command, remove the line. Do not reword the line to get past the hook.
