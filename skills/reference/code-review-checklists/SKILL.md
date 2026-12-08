@@ -1,12 +1,6 @@
 ---
 name: code-review-checklists
 description: Language-specific review checklists for C and Go - memory safety, fd and resource lifetimes, signal-handler safety, goroutine lifetimes, context propagation, error wrapping. Use when reviewing or writing C or Go, before committing systems code, or when asked what to check in a diff. Also names the sanitizer and vet tooling that catches each class mechanically.
-metadata:
-  origin: own
-  source: "references/ from alirezarezvani/claude-skills (license in references/LICENSE)"
-  source-url: "https://github.com/alirezarezvani/claude-skills"
-  license: "MIT, Copyright (c) 2025 Alireza Rezvani"
-  changes: "One path fix in references/go.md and references/c.md."
 ---
 
 # Code review checklists — C and Go

@@ -1,6 +1,6 @@
 # Third-party notices
 
-Parts of eng-skills copy or adapt MIT-licensed work. Each skill records its source in the `metadata` of its `SKILL.md` frontmatter. The README lists every skill's origin and changes.
+Parts of eng-skills copy or adapt MIT-licensed work. Each such skill has a `NOTICE.md` in its folder with its source, changes and license, so the notice ships with every install. The README lists every skill's origin and changes.
 
 ## mattpocock/skills
 

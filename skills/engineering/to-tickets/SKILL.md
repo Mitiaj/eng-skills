@@ -1,12 +1,6 @@
 ---
 name: to-tickets
 description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker). Use when the user asks to break work into tickets, or when implement-spec finds a spec with no tickets.
-metadata:
-  origin: adapted
-  source: "mattpocock/skills to-tickets"
-  source-url: "https://github.com/mattpocock/skills"
-  license: "MIT, Copyright (c) 2026 Matt Pocock"
-  changes: "Uses the eng-skills issue tracker doc and setup, has no triage label, shows the blocking graph with a show-me sketch, and is model-invocable so implement-spec can call it."
 ---
 
 # To Tickets

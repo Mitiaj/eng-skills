@@ -1,12 +1,6 @@
 ---
 name: tdd
 description: "Test-driven development: the red → green loop, one vertical slice per cycle. Use when building a feature or fixing a bug test-first, or when the implement skill reaches its test step."
-metadata:
-  origin: adapted
-  source: "mattpocock/skills tdd"
-  source-url: "https://github.com/mattpocock/skills"
-  license: "MIT, Copyright (c) 2026 Matt Pocock"
-  changes: "One failing table entry per cycle, following the repo test rule and run-one-test command. Go defaults in references/go.md."
 ---
 
 TDD here is the red → green loop, one **vertical slice** per cycle: one failing test, then just enough code to make it pass. Each test is a **tracer bullet**: write the next one from what the last cycle taught you.

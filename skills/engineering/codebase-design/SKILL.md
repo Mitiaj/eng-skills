@@ -1,12 +1,6 @@
 ---
 name: codebase-design
 description: Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.
-metadata:
-  origin: adapted
-  source: "mattpocock/skills codebase-design"
-  source-url: "https://github.com/mattpocock/skills"
-  license: "MIT, Copyright (c) 2026 Matt Pocock"
-  changes: "Added GO.md, which maps the terms, examples and test stand-ins to Go."
 ---
 
 # Codebase Design

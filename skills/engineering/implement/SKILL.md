@@ -1,12 +1,6 @@
 ---
 name: implement
 description: "Implement a spec or ticket test-first, then review it with the review-panel skill in two rounds. Use when the user asks to implement, build or fix a ticket or a spec."
-metadata:
-  origin: adapted
-  source: "mattpocock/skills implement"
-  source-url: "https://github.com/mattpocock/skills"
-  license: "MIT, Copyright (c) 2026 Matt Pocock"
-  changes: "Reads tickets through the issue tracker doc, builds with tdd, runs two review-panel rounds, offers a draft MR, tracks a progress checklist, and reports with writing-for-humans."
 ---
 
 Copy this checklist into your task list tool if you have one, else into your response. When you finish a step, check off its item:

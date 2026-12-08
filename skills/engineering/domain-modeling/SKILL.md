@@ -1,11 +1,6 @@
 ---
 name: domain-modeling
 description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
-metadata:
-  origin: copied
-  source: "mattpocock/skills domain-modeling"
-  source-url: "https://github.com/mattpocock/skills"
-  license: "MIT, Copyright (c) 2026 Matt Pocock"
 ---
 
 # Domain Modeling
