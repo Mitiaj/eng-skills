@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the issue tracker (a Jira epic or a .scratch spec): no interview, just synthesis of what you've already discussed."
+description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The spec goes to the issue tracker that `docs/agents/issue-tracker.md` describes. If the doc is missing, tell the user to run `/setup-eng-skills`.
+The issue tracker should have been provided to you (`docs/agents/issue-tracker.md`). If not, tell the user to run `/setup-eng-skills`.
 
 ## Process
 
@@ -18,7 +18,7 @@ The spec goes to the issue tracker that `docs/agents/issue-tracker.md` describes
 
 Show the seams as a call tree or a file tree, from the views in [`../show-me/SKILL.md`](../show-me/SKILL.md). Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below. Show it to the user, then publish it with the issue tracker doc's "Publish a spec" operation: a Jira epic, or `.scratch/<feature-slug>/spec.md`. Report the reference. `/to-tickets` breaks it into tickets.
+3. Write the spec using the template below, then publish it to the project issue tracker.
 
 <spec-template>
 
@@ -56,7 +56,7 @@ A list of implementation decisions that were made. This can include:
 
 Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
 
-Where a sketch says a decision better than prose, use a text view from [`../show-me/SKILL.md`](../show-me/SKILL.md): pseudocode, a call tree, a file tree, a diff sketch. In Jira, a Mermaid block shows as raw code unless the site has a Mermaid app.
+Where a sketch says a decision better than prose, use a view from [`../show-me/SKILL.md`](../show-me/SKILL.md): pseudocode, a call tree, a file tree, a diff sketch. Use a Mermaid chart only if the issue tracker renders Mermaid.
 
 Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
 

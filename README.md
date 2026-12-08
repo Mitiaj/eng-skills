@@ -41,8 +41,8 @@ Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and wri
 | `grill-me` | you | Starts `grilling`. |
 | `grill-with-docs` | you | `grilling` plus `domain-modeling`: updates the glossary and ADRs as decisions settle. |
 | `domain-modeling` | you, agent | Builds and sharpens the domain model: `GLOSSARY.md` and ADRs. |
-| `to-spec` | you | Turns the conversation into a spec and publishes it to the issue tracker: a Jira epic or a `.scratch/` spec. |
-| `to-tickets` | you | Breaks a spec or epic into tracer-bullet tickets with their blocking edges, ready for `implement-spec`. |
+| `to-spec` | you | Turns the conversation into a spec and publishes it to the issue tracker: a Jira story or a `.scratch/` spec. |
+| `to-tickets` | you, `implement-spec` | Breaks a spec into tracer-bullet tickets (Jira sub-tasks or `.scratch/` files) with their blocking edges, ready for `implement-spec`. |
 | `implement` | you, agent | Builds one ticket, spec or described change test-first, then reviews it in two rounds. |
 | `implement-spec` | you | Builds a spec's tickets in parallel on one integration branch, then reviews the whole in two rounds. |
 | `tdd` | you, `implement` | The red → green loop, one vertical slice per cycle, following the repo's test rule. |
