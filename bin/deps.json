@@ -1,0 +1,15 @@
+{
+  "address-mr-comments": ["implement", "review-panel", "tdd", "writing-for-humans"],
+  "address-mr-comments-blindly": ["address-mr-comments"],
+  "grill-me": ["grilling"],
+  "grill-with-docs": ["grilling", "domain-modeling"],
+  "implement": ["setup-eng-skills", "tdd", "review-panel", "mr", "writing-for-humans"],
+  "implement-spec": ["setup-eng-skills", "implement", "to-tickets", "tdd", "mr", "writing-for-humans"],
+  "mr": ["show-me", "writing-for-humans"],
+  "retro": ["writing-for-humans"],
+  "review-panel": ["code-review-checklists", "go-style", "asd-ste100", "writing-for-humans"],
+  "setup-eng-skills": ["domain-modeling", "no-commit-attribution", "writing-for-humans"],
+  "to-spec": ["setup-eng-skills", "show-me"],
+  "to-tickets": ["setup-eng-skills", "show-me"],
+  "what": ["writing-for-humans"]
+}

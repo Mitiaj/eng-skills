@@ -1,0 +1,22 @@
+{
+  "name": "eng-skills",
+  "version": "0.1.0",
+  "description": "Interactive installer for the eng-skills pack of agent skills.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "eng-skills": "bin/install.mjs"
+  },
+  "files": [
+    "bin",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.0"
+  },
+  "license": "MIT",
+  "repository": "github:mitiaj/eng-skills"
+}

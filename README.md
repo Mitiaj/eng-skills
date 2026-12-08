@@ -11,6 +11,19 @@ Engineering workflow skills for coding agents: per-repo setup, test-first implem
 
 Install the pack one way only. With two copies of a skill, the agent cannot tell which one to load.
 
+### Recommended: the installer
+
+```sh
+npx github:mitiaj/eng-skills
+```
+
+It needs Node.js 18 or later. It asks:
+
+1. **All skills, or choose.** To choose, pick skills one by one, or select a group name (`engineering`, `productivity`, `reference`) to take the whole group.
+2. **Confirm.** It adds every skill that your picks need, and shows which skill needs each one. For example, `implement` brings `tdd`, `review-panel` and `mr`.
+3. **Agents.** It installs with `npx skills`, which asks which agents to link the skills to.
+4. **The optional attribution hook**, for Claude Code. It skips this question if you already have such a hook. See below.
+
 ### Claude Code: the plugin
 
 ```
@@ -18,7 +31,7 @@ Install the pack one way only. With two copies of a skill, the agent cannot tell
 /plugin install eng-skills@eng-skills
 ```
 
-This gives you every skill. Plugin skills carry the plugin prefix, for example `/eng-skills:setup-eng-skills`.
+This gives you every skill, with no choice. Plugin skills carry the plugin prefix, for example `/eng-skills:setup-eng-skills`.
 
 Update with `/plugin marketplace update eng-skills`. Remove with `/plugin uninstall eng-skills@eng-skills`.
 
@@ -31,7 +44,7 @@ npx skills@latest add mitiaj/eng-skills -g
 `-g` installs for your user, so the skills work in every repo. The CLI asks which agents to link the skills to, for example Claude Code, Codex or Cursor.
 
 - See the skills before you install: `npx skills@latest add mitiaj/eng-skills --list`
-- Install only some: `npx skills@latest add mitiaj/eng-skills -g --skill tdd --skill review-panel`
+- Install only some: `npx skills@latest add mitiaj/eng-skills -g --skill tdd --skill review-panel`. This adds no dependencies. [`bin/deps.json`](bin/deps.json) lists what each skill needs.
 - Update: `npx skills@latest update -g`
 - Remove one: `npx skills@latest remove tdd -g`
 
@@ -41,7 +54,7 @@ Run `/setup-eng-skills`. The next section says what it does.
 
 ### Optional: the attribution hook
 
-The hook blocks commits, git notes, and MR or PR text that carry a `Co-Authored-By:` trailer or a "Generated with Claude Code" line. Neither install method turns it on. `/setup-eng-skills` offers to install it for your user, after it shows you the change to `~/.claude/settings.json`.
+The hook blocks commits, git notes, and MR or PR text that carry a `Co-Authored-By:` trailer or a "Generated with Claude Code" line. No install method turns it on without asking. The installer and `/setup-eng-skills` both offer it. The installer saves your old `~/.claude/settings.json` as `settings.json.bak`, and setup shows you the change first.
 
 To install it by hand, copy `skills/engineering/no-commit-attribution/scripts/block-attribution.sh` from this repo to `~/.claude/hooks/`, make it executable, and add this entry to the `PreToolUse` list in `~/.claude/settings.json`:
 
