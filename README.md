@@ -88,7 +88,7 @@ Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and wri
 | `implement-spec` | you | Builds a spec's tickets in parallel on one integration branch, then reviews the whole in two rounds. |
 | `tdd` | you, `implement` | The red → green loop, one vertical slice per cycle, following the repo's test rule. |
 | `review-panel` | you, `implement` | Reviews the changes since a fixed point with parallel reviewers. Runs only the reviewers that fit the repo and the diff, plus the repo's own. |
-| `mr` | you, agent | Writes the MR or PR title (Conventional Commit) and description (problem, solution, flow and timeline charts, evidence, merge danger), then opens it after your approval. |
+| `mr` | you, agent | Writes the MR or PR title (Conventional Commit) and description (problem, solution, key decisions with the options considered, flow and timeline charts, evidence, merge danger), then opens it after your approval. |
 | `address-mr-comments` | you, agent | Checks each unresolved MR or PR thread, fixes the valid ones, reviews only the fixes with `review-panel`, commits and pushes, then replies on and resolves every thread. Asks you once to approve its verdicts. |
 | `address-mr-comments-blindly` | you | The same, with no questions: it decides every thread itself, pushes, and resolves all threads. |
 | `no-commit-attribution` | agent, hook | Keeps Co-Authored-By trailers and Claude Code attribution out of commits, notes, and MR or PR text. `/setup-eng-skills` offers its optional hook, which blocks them. |
@@ -119,7 +119,7 @@ Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and wri
 | `implement-spec` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `implement-spec` | Up-front question about commits and a draft MR, progress checklist, `to-tickets` when the spec has no tickets, the review rounds of `implement`, draft MR through `mr`, report with `writing-for-humans`. |
 | `tdd` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `tdd` | One failing table entry per cycle, the repo's test rule and run-one-test command, Go defaults in `references/go.md`. |
 | `review-panel` | Own | Reviewers `spec` and `standards` adapt [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`. Reviewer `pr-review-expert` adapts [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills). | New: parallel reviewers chosen by the repo and the diff, plus the repo's own reviewers. |
-| `mr` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `pr` | Problem, solution, flow, timeline, evidence and merge danger layout. Conventional Commit title, Mermaid charts checked with `mmdc`, opens with `glab` or `gh`, draft mode, `writing-for-humans`. |
+| `mr` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `pr` | Problem, solution, decisions, flow, timeline, evidence and merge danger layout. Conventional Commit title, Mermaid charts checked with `mmdc`, opens with `glab` or `gh`, draft mode, `writing-for-humans`. |
 | `address-mr-comments` | Own | None. | New. |
 | `address-mr-comments-blindly` | Own | None. | New. |
 | `no-commit-attribution` | Own | None. | New. The hook also covers `glab mr`. |
