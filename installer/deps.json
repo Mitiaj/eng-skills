@@ -9,6 +9,7 @@
   "retro": ["writing-for-humans"],
   "review-panel": ["code-review-checklists", "go-style", "asd-ste100", "writing-for-humans"],
   "setup-eng-skills": ["domain-modeling", "no-commit-attribution", "writing-for-humans"],
+  "tdd": ["go-style"],
   "to-spec": ["setup-eng-skills", "show-me"],
   "to-tickets": ["setup-eng-skills", "show-me"],
   "what": ["writing-for-humans"]

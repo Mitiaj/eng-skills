@@ -7,6 +7,8 @@ TDD here is the red → green loop, one **vertical slice** per cycle: one failin
 
 The repo's test conventions rule defines the shape of a test: the rule that covers test files, named in `eng-skills.md` or found in the rules folder. Read it before the first cycle. With no rule in a Go repo, read [`references/go.md`](references/go.md).
 
+Only if a `go.mod` covers the files you will change: load the `go-style` skill with the Skill tool and read its three references before the first cycle. Green code follows them, so review does not have to send it back.
+
 ## 1. Agree the seams
 
 A **seam** is the public boundary where you observe behaviour: an exported function, a gRPC or HTTP handler, a reconcile stage. Tests live at seams. The test conventions rule and `AGENTS.md` say which test file each seam's tests go in.
@@ -17,7 +19,7 @@ Before any test, list the seams you plan to test. Give each one line on what it 
 
 Per behaviour:
 
-1. **Red.** Add one test. Run it with the repo's run-one-test command and watch it fail for the reason you expect. A compile error or the wrong failure is not red yet.
+1. **Red.** Add one test. Run it with the repo's run-one-test command and watch it fail for the reason you expect. A compile error or the wrong failure is not red yet. If the test passes at once, invert the logic it covers, check that it fails, then restore the logic.
 2. **Green.** Write the minimum code that passes it. Run the same command.
 3. Pick the next behaviour.
 

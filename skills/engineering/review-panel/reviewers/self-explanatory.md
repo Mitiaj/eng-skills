@@ -4,18 +4,18 @@ The code must explain itself through names and structure. A comment that explain
 
 ## Source
 
-For Go files: the sections "Before writing a name" and "Before writing a comment" in the `go-style` skill. Load the skill with the Skill tool and read both first. For other languages: the rules in this file and the repo's own rules. This file maps them to verdicts.
+Load the `go-style` skill with the Skill tool. Note the base directory the load prints. Read `references/names-and-comments.md` there. Its rules hold in every language, and the repo's own rules win over them. This file maps them to verdicts.
 
 ## Comments
 
 Give **every** comment the diff adds or changes exactly one verdict:
 
-- **KEEP**: it holds one of the things the go-style skill keeps, or a proto field's contract.
-- **DELETE**: it is a kind of comment the go-style skill rejects, or a section divider.
+- **KEEP**: it holds one of the things `names-and-comments.md` keeps, or a proto field's contract.
+- **DELETE**: it is a kind of comment `names-and-comments.md` rejects, or a section divider.
 - **EXTRACT**: it explains what a block does. Propose a function name built from the comment. Keep a one-line comment only if a **why** remains.
 - **SHORTEN**: a doc comment a linter requires, such as Go's `revive` `exported` rule. It stays. Cut it to one sentence on what the caller gets, plus any why.
-- **MOVE**: the long cross-package comment the go-style skill sends to `docs/`. Name the engineering doc under `docs/`, never a user-facing page.
-- **LINK**: the code follows another project but lacks the upstream link the go-style skill requires. Write the link.
+- **MOVE**: the long cross-package comment `names-and-comments.md` sends to `docs/`. Name the engineering doc under `docs/`, never a user-facing page.
+- **LINK**: the code follows another project but lacks the upstream link `names-and-comments.md` requires. Write the link.
 
 Also give **LINK** to new code with no comment that copies or mirrors upstream logic. Hints: the same names as upstream, a constant or error string from upstream, a ported algorithm.
 
@@ -26,7 +26,7 @@ Review every identifier the diff introduces: functions, methods, types, fields, 
 Flag a name that:
 
 - is vague: `data`, `info`, `result`, `res`, `tmp`, `val`, `obj`, `item`, `handle`, `process`, `manager`, `helper`, `util`, `do`, unless the scope is a few lines.
-- lies, in one of the three ways the go-style skill lists.
+- lies, in one of the ways `names-and-comments.md` lists.
 - is a bool or a predicate func that does not read as a yes/no question (`ready`, `isReady`, `hasOwner`).
 - names one concept differently from the rest of the diff or package.
 

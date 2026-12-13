@@ -96,7 +96,7 @@ Run `/setup-eng-skills` once in each repo. It asks for the issue tracker and wri
 | `retro` | you | Reviews a coding session and suggests improvements to the agent's environment: rules, reviewers, checks, navigation. |
 | `writing-for-agents` | you, agent | How to write skills, rules and `AGENTS.md` so agents follow them reliably. |
 | `writing-for-humans` | you, agent | How to write text people read: MR descriptions, reports, questions. Clarity first: grammar and length can give way, accuracy never. `what`, `mr`, `address-mr-comments`, `implement`, `implement-spec`, `retro` and setup use it for their output, and the comment-wording reviewer for code comments. |
-| `go-style` | agent, reviewers | Go style: Google's guide as the baseline, the repo's rules on top, plus naming, comments and claims. |
+| `go-style` | agent, reviewers | Go style: the repo's rules first, then this skill, then Google's guide. Its `references/` cover design, names and comments, and loop helpers. `tdd` loads it when a `go.mod` covers the change, and three reviewers check against it. |
 | `code-review-checklists` | agent, reviewers | Defect checklists for C and Go diffs, and the tools that catch each class. The review panel runs it on Go and C changes. Vendored from alirezarezvani/claude-skills. |
 | `asd-ste100` | agent, reviewers | Simplified Technical English rewrites and a linter, for text an agent must not misread. Vendored, with its own MIT license. |
 
@@ -127,7 +127,7 @@ The GIF export also needs Playwright: see the install section of its README.
 | `to-tickets` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `to-tickets` | The same, plus a `show-me` sketch of the blocking graph. Model-invocable, so `implement-spec` can call it. |
 | `implement` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `implement` | Issue tracker doc, `tdd`, two `review-panel` rounds, draft MR offer, progress checklist, report with `writing-for-humans`. |
 | `implement-spec` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `implement-spec` | Up-front question about commits and a draft MR, progress checklist, `to-tickets` when the spec has no tickets, the review rounds of `implement`, draft MR through `mr`, report with `writing-for-humans`. |
-| `tdd` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `tdd` | One failing table entry per cycle, the repo's test rule and run-one-test command, Go defaults in `references/go.md`. |
+| `tdd` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `tdd` | One failing table entry per cycle, the repo's test rule and run-one-test command, Go defaults in `references/go.md`, `go-style` loaded when a `go.mod` covers the change. |
 | `review-panel` | Own | Reviewers `spec` and `standards` adapt [mattpocock/skills](https://github.com/mattpocock/skills) `code-review`. Reviewer `pr-review-expert` adapts [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills). | New: parallel reviewers chosen by the repo and the diff, plus the repo's own reviewers. |
 | `mr` | Modified | [mattpocock/skills](https://github.com/mattpocock/skills) `pr` | What and why, approach, diagram, where to look, merge danger and evidence layout. Conventional Commit title, Mermaid charts checked with `mmdc`, optional `blueprint` GIF of a core flow, opens with `glab` or `gh`, draft mode, `writing-for-humans`. |
 | `address-mr-comments` | Own | None. | New. |
