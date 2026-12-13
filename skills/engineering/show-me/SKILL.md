@@ -135,6 +135,8 @@ function expandSkill(command: string): string {
 Bash(open path/to/show-me-{description}.html)
 ```
 
+- If the `blueprint` skill is installed, use it for a mechanism that the user understands best by watching it run step by step: a core flow, a race, a retry storm, an incident. Call the Skill tool with `blueprint` and the topic. It takes several render rounds, so use it for one mechanism, and only when a static view falls short.
+
 ### guidance
 
 Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
